@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="addr" id="addr">{{ mailbox.address }}</div>
+<p>Действует до: {{ mailbox.expires_at|date:"H:i:s" }}</p>
+
+<form method="post" action="{% url 'extend' mailbox.local_part %}" style="display: inline;">
+    {% csrf_token %}
+    <button>+10 минут</button>
+</form>
+<button onclick="navigator.clipboard.writeText(document.getElementById('addr').innerText)">Копировать</button>
+
+<h2>Входящие ({{ messages_list|length }})</h2>
+{% for m in messages_list %}
+    <div class="msg">
+        <b>{{ m.subject|default:"(без темы)" }}</b><br>
+        <small>От: {{ m.sender }} · {{ m.received_at|date:"d.m.Y H:i" }}</small>
+        <pre style="white-space: pre-wrap;">{{ m.body }}</pre>
+        <form method="post" action="{% url 'delete-messages' m.pk %}">
+            {% csrf_token %}
+            <button>Удалить</button>
+        </form>
+    </div>
+{% empty %}
+<p>Писем пока нет. Страница обновляется сама</p>
+{% endfor %}
+
+<script>setTimeout(() => location.reload(), 10000);</script>
+{% endblock %}

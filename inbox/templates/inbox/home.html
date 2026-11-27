@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<p>Получите временный адрес. Он исчезнет автоматически вместе с письмами</p>
+<form method="post" action="{% url 'create' %}">
+    {% csrf_token %}
+    <button type="submit">Создать ящик</button>
+</form>
+{% endblock %}
