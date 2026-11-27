@@ -123,7 +123,7 @@ STATIC_URL = 'static/'
 
 MAIL_DOMAIN = "tempmail.local"      # Домен наших адресов
 MAILBOX_LIFETIME_MINUTES = 60       # Срок жизни ящика
-SMPT_PORT = 8025                    # Порт учебного SMTP
+SMTP_PORT = 8025                    # Порт учебного SMTP
 
 MAILERS = {
     'default': {

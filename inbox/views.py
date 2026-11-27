@@ -31,14 +31,14 @@ def mailbox_view(request, local_part):
 
 @require_POST
 def extend_mailbox(request, local_part):
-    mailbox = get_object_or_404(Mailbox, local_part=local_part, pk=request.session.get(["mailbox_id"]))
+    mailbox = get_object_or_404(Mailbox, local_part=local_part, pk=request.session.get("mailbox_id"))
     mailbox.extend()
     return redirect("mailbox",local_part=local_part)
 
 
 @require_POST
 def delete_message(request, pk):
-    message = get_object_or_404(Message, pk=pk, mailbox_id=request.session.get(["mailbox_id"]))
+    message = get_object_or_404(Message, pk=pk, mailbox_id=request.session.get("mailbox_id"))
     local_part = message.mailbox.local_part
     message.delete()
     return redirect ("mailbox", local_part=local_part)

@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "inbox/base.html" %}
 {% block content %}
 <div class="addr" id="addr">{{ mailbox.address }}</div>
 <p>Действует до: {{ mailbox.expires_at|date:"H:i:s" }}</p>
@@ -15,7 +15,7 @@
         <b>{{ m.subject|default:"(без темы)" }}</b><br>
         <small>От: {{ m.sender }} · {{ m.received_at|date:"d.m.Y H:i" }}</small>
         <pre style="white-space: pre-wrap;">{{ m.body }}</pre>
-        <form method="post" action="{% url 'delete-messages' m.pk %}">
+        <form method="post" action="{% url 'delete_message' m.pk %}">
             {% csrf_token %}
             <button>Удалить</button>
         </form>
