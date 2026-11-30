@@ -17,7 +17,7 @@
         
         {% if m.html_body %}
         <iframe name="html-{{ m.pk }}"
-                src="{% ufl 'message_html' m.pk %}"
+                src="{% url 'message_html' m.pk %}"
                 sandbox="allow-popups allow-popups-to-escape-sandbox"
                 referrerpolicy="no-referrer"
                 loading="lazy"
@@ -33,7 +33,7 @@
         <div><b>Вложения: </b>
         {% for a in m.attachments.all %}
         <div>
-            <a href="{% ufl 'download_attachment' a.pk %}">{{ a.filename }}</a>
+            <a href="{% url 'download_attachment' a.pk %}">{{ a.filename }}</a>
             ({{ a.size|filesizeformat }})
         </div>
         {% endfor %}
@@ -41,7 +41,7 @@
         {% endif %}
 
         <form method="post" action="{% url 'delete_message' m.pk %}">
-            {% csfr_token %}
+            {% csrf_token %}
             <button>Удалить</button>
         </form> 
     </div>

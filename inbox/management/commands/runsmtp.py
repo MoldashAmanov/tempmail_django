@@ -53,12 +53,12 @@ class Handler:
         envelope.rcpt_tos.append(address)
         return "250 OK"
 
-    async def hadle_DATA(self, server, session, envelope):
+    async def handle_DATA(self, server, session, envelope):
         await sync_to_async(self.save)(envelope)
         return "250 Message accepted"
 
-    def save(sefl, envelope):
-        msg = message_from_bytes(envelope.content, policy=policy.default())
+    def save(self, envelope):
+        msg = message_from_bytes(envelope.content, policy=policy.default)
         text = safe_content(msg.get_body(preferencelist=("plain",)))
         html = safe_content(msg.get_body(preferencelist=("html",)))
         attachments = extract_attachment(msg)
@@ -68,20 +68,20 @@ class Handler:
             box = Mailbox.objects.filter(local_part=local).first()
             if not box:
                 continue
-        message = Message.objects.create(
-            mailbox=box,
-            sender=envelope.mail_from,
-            subject=str(msg["subject"] or "")[:998],
-            body=text[:100_000],
-            html_body=html[:500_000],
-        )
-        for name, ctype, data in attachments:
-            Attachment.objects.create(
-                message=message,
-                filename=name,
-                content_type=ctype[:255],
-                size=len(data),
-                file=ContentFile(data, name=name),
+            message = Message.objects.create(
+                mailbox=box,
+                sender=envelope.mail_from,
+                subject=str(msg["subject"] or "")[:998],
+                body=text[:100_000],
+                html_body=html[:500_000],
+            )
+            for name, ctype, data in attachments:
+                Attachment.objects.create(
+                    message=message,
+                    filename=name,
+                    content_type=ctype[:255],
+                    size=len(data),
+                    file=ContentFile(data, name=name),
             )
 
 

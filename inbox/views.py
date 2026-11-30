@@ -65,9 +65,9 @@ def message_html(request, pk):
     img_src = "data: https:" if allow_images else "data:"
 
     csp = (
-        "default-src ;none'; "
+        "default-src 'none'; "
         f"img-src {img_src}; "
-        "style-scr 'unsafe-inline'; "
+        "style-src 'unsafe-inline'; "
         "base-uri 'self'; "
         "form-action 'none'; "
         "sandbox allow-popups allow-popups-to-escape-sandbox"

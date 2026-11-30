@@ -135,7 +135,7 @@ MAILERS = {
 MEDIA_ROOT = BASE_DIR / "private_media"
 
 MAX_MESSAGE_BYTES = 10 * 1024 * 1024    # Все письмо целиком
-MAX_ATTACHEMENT_BYTES = 5 * 1024 * 1024 # Один файл
+MAX_ATTACHMENTS_BYTES = 5 * 1024 * 1024 # Один файл
 MAX_ATTACHMENTS = 5                     # Файлов на письмо
 
 # Iframe с письмом разрешен только с нашего же сайта

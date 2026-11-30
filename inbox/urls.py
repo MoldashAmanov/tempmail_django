@@ -7,6 +7,6 @@ urlpatterns = [
     path("box/<str:local_part>/", views.mailbox_view, name="mailbox"),
     path("box/<str:local_part>/extend/", views.extend_mailbox, name="extend"),
     path("message/<int:pk>/delete/", views.delete_message, name="delete_message"),
-    path("message/<int:pk>/html/", views.message_html, name="message-html"),
+    path("message/<int:pk>/html/", views.message_html, name="message_html"),
     path("attachment/<int:pk>/", views.download_attachement, name="download_attachment"),
 ]
