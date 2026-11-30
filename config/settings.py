@@ -130,3 +130,27 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Вложения хранятся приватно и НЕ раздаются как статика
+MEDIA_ROOT = BASE_DIR / "private_media"
+
+MAX_MESSAGE_BYTES = 10 * 1024 * 1024    # Все письмо целиком
+MAX_ATTACHEMENT_BYTES = 5 * 1024 * 1024 # Один файл
+MAX_ATTACHMENTS = 5                     # Файлов на письмо
+
+# Iframe с письмом разрешен только с нашего же сайта
+X_FRAME_OPTIONS = "SAMEORIGIN"
+
+# Rate limiting: не более 5 новых ящиков с одного IP
+RATE_LIMIT_CREATE_LIMIT = 5
+RATE_LIMIT_CREATE_WINDOW = 3600
+
+# True, только если Django стоит Nginx, который ставит X-Real-IP
+TRUST_PROXY_HEADERS = False
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "Location": "cache_table",
+    }
+}
